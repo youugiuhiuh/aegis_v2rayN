@@ -1,3 +1,4 @@
+using Avalonia.Media;
 using Semi.Avalonia;
 
 namespace v2rayN.Desktop.ViewModels;
@@ -122,14 +123,11 @@ public partial class ThemeSettingViewModel : MyReactiveObject
     private void ModifyFontFamily()
     {
         var currentFontFamily = _config.UiItem.CurrentFontFamily;
-        if (currentFontFamily.IsNullOrEmpty())
-        {
-            return;
-        }
-
         try
         {
-            Application.Current!.Resources["DefaultFontFamily"] = new FontFamily(currentFontFamily);
+            Application.Current!.Resources["DefaultFontFamily"] = currentFontFamily.IsNullOrEmpty()
+                ? FontFamily.Default
+                : new FontFamily(currentFontFamily);
         }
         catch (Exception ex)
         {
